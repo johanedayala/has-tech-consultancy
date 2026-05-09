@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAS Tech Consultancy — Ingeniería de Datos para eCommerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0A192F',
+              light: '#112240',
+              lighter: '#1D3461',
+            },
+            cyan: {
+              DEFAULT: '#64FFDA',
+              dim: '#4CD9B8',
+            },
+            smoke: '#F2F2F2',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { font-family: 'Inter', sans-serif; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A192F; }
+    ::-webkit-scrollbar-thumb { background: #64FFDA44; border-radius: 3px; }
+
+    /* Glow utility */
+    .glow-cyan { box-shadow: 0 0 20px rgba(100, 255, 218, 0.25); }
+    .glow-cyan-lg { box-shadow: 0 0 40px rgba(100, 255, 218, 0.18); }
+
+    /* Animated gradient border */
+    .card-border {
+      position: relative;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-border:hover {
+      border-color: rgba(100, 255, 218, 0.5);
+      box-shadow: 0 0 30px rgba(100, 255, 218, 0.12);
+    }
+
+    /* Hexagon SVG background noise */
+    .hero-bg {
+      background-color: #0A192F;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(100,255,218,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(29,52,97,0.6) 0%, transparent 70%);
+    }
+
+    /* Dot grid */
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(100,255,218,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Nav link underline animation */
+    .nav-link {
+      position: relative;
+      color: #F2F2F2cc;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #64FFDA;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #64FFDA; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* CTA button */
+    .btn-primary {
+      background: transparent;
+      border: 1.5px solid #64FFDA;
+      color: #64FFDA;
+      transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+    .btn-primary:hover {
+      background: rgba(100,255,218,0.1);
+      box-shadow: 0 0 22px rgba(100,255,218,0.3);
+    }
+
+    .btn-solid {
+      background: #64FFDA;
+      color: #0A192F;
+      transition: background 0.25s, box-shadow 0.25s, transform 0.15s;
+    }
+    .btn-solid:hover {
+      background: #4CD9B8;
+      box-shadow: 0 0 28px rgba(100,255,218,0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Number highlight */
+    .stat-num {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #64FFDA;
+      line-height: 1;
+    }
+
+    /* Step connector line */
+    @media (min-width: 768px) {
+      .step-connector::after {
+        content: '';
+        position: absolute;
+        top: 28px;
+        left: calc(100% + 1px);
+        width: calc(100% - 2px);
+        height: 1px;
+        background: linear-gradient(to right, rgba(100,255,218,0.4), rgba(100,255,218,0.1));
+      }
+    }
+
+    /* Fade-in on scroll (simple CSS approach) */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-navy text-smoke antialiased overflow-x-hidden">
+
+<!-- ============================================================
+     HEADER / NAV
+============================================================ -->
+<header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(10,25,47,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(100,255,218,0.07);">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <!-- Inline SVG logo (hexagon + nodes) -->
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="21,2 38,11.5 38,30.5 21,40 4,30.5 4,11.5" stroke="#64FFDA" stroke-width="1.8" fill="none"/>
+        <!-- vertical bars / nodes -->
+        <line x1="14" y1="30" x2="14" y2="18" stroke="#64FFDA" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="17" r="2" fill="#64FFDA"/>
+        <line x1="20" y1="30" x2="20" y2="13" stroke="#64FFDA" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="20" cy="12" r="2" fill="#64FFDA"/>
+        <line x1="26" y1="30" x2="26" y2="20" stroke="#64FFDA" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="26" cy="19" r="2" fill="#64FFDA"/>
+        <!-- connector dots at bottom -->
+        <path d="M11 32 Q13 34 14 30" stroke="#64FFDA" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M17 34 Q19 36 20 30" stroke="#64FFDA" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="leading-none">
+        <span class="text-xl font-bold text-smoke tracking-wider">HAS</span>
+        <p class="text-[10px] font-medium tracking-[0.25em] uppercase" style="color:#64FFDA;">Tech Consultancy</p>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#servicios" class="nav-link text-sm font-medium">Servicios</a>
+      <a href="#metodologia" class="nav-link text-sm font-medium">Metodología</a>
+      <a href="#autoridad" class="nav-link text-sm font-medium">Sobre HAS</a>
+      <a href="#contacto" class="btn-primary text-sm font-semibold px-5 py-2 rounded-md tracking-wide">Contacto</a>
+    </nav>
+
+    <!-- Mobile menu button -->
+    <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menú">
+      <span class="block w-6 h-0.5 bg-smoke rounded transition-all"></span>
+      <span class="block w-6 h-0.5 bg-smoke rounded transition-all"></span>
+      <span class="block w-4 h-0.5 bg-smoke rounded transition-all"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-3" style="background: rgba(10,25,47,0.97);">
+    <a href="#servicios" class="block text-sm font-medium text-smoke/80 hover:text-cyan py-1">Servicios</a>
+    <a href="#metodologia" class="block text-sm font-medium text-smoke/80 hover:text-cyan py-1">Metodología</a>
+    <a href="#autoridad" class="block text-sm font-medium text-smoke/80 hover:text-cyan py-1">Sobre HAS</a>
+    <a href="#contacto" class="inline-block btn-primary text-sm font-semibold px-5 py-2 rounded-md tracking-wide mt-2">Contacto</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero-bg dot-grid min-h-screen flex items-center pt-24 pb-20 px-6" id="inicio">
+  <div class="max-w-6xl mx-auto w-full">
+    <div class="max-w-3xl fade-up">
+      <!-- Pre-headline tag -->
+      <span class="inline-block text-xs font-semibold tracking-[0.3em] uppercase mb-6 px-3 py-1.5 rounded-full" style="color:#64FFDA; border:1px solid rgba(100,255,218,0.3); background:rgba(100,255,218,0.05);">
+        eCommerce · Data Engineering · CRO
+      </span>
+
+      <!-- Main headline -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.08] mb-6 text-smoke">
+        Ingeniería de Datos<br/>
+        para <span style="color:#64FFDA;">Escalar</span><br/>
+        su eCommerce.
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-lg sm:text-xl text-smoke/70 max-w-2xl mb-10 leading-relaxed font-light">
+        Optimizo la infraestructura técnica y el tracking de su negocio para transformar datos en rentabilidad real.
+        <strong class="text-smoke/90 font-medium"> Deje de adivinar y empiece a medir.</strong>
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#contacto" class="btn-solid text-sm font-bold px-8 py-4 rounded-lg tracking-wide text-center inline-block">
+          Solicitar Auditoría de Fugas de Dinero →
+        </a>
+        <a href="#servicios" class="btn-primary text-sm font-semibold px-8 py-4 rounded-lg tracking-wide text-center inline-block">
+          Ver Servicios
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 fade-up">
+      <div class="card-border rounded-xl p-5" style="background: rgba(17,34,64,0.6);">
+        <p class="stat-num">+35%</p>
+        <p class="text-sm text-smoke/50 mt-1 font-medium">Conversión media tras auditoría</p>
+      </div>
+      <div class="card-border rounded-xl p-5" style="background: rgba(17,34,64,0.6);">
+        <p class="stat-num">3×</p>
+        <p class="text-sm text-smoke/50 mt-1 font-medium">ROI en pauta con datos limpios</p>
+      </div>
+      <div class="card-border rounded-xl p-5" style="background: rgba(17,34,64,0.6);">
+        <p class="stat-num">–42%</p>
+        <p class="text-sm text-smoke/50 mt-1 font-medium">Coste de adquisición optimizado</p>
+      </div>
+      <div class="card-border rounded-xl p-5" style="background: rgba(17,34,64,0.6);">
+        <p class="stat-num">100%</p>
+        <p class="text-sm text-smoke/50 mt-1 font-medium">Decisiones respaldadas por datos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EL PROBLEMA (AGITACIÓN)
+============================================================ -->
+<section class="py-24 px-6" style="background:#071424;">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Section label -->
+    <div class="text-center mb-16 fade-up">
+      <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color:#64FFDA;">El Diagnóstico</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-smoke mt-3">
+        Su eCommerce vende, pero el dinero<br class="hidden sm:block"/>
+        <span style="color:#64FFDA;">se escapa por tres agujeros invisibles.</span>
+      </h2>
+      <p class="mt-4 text-smoke/60 max-w-xl mx-auto">
+        La mayoría de las tiendas tienen los mismos problemas críticos. El error es no saber que existen.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 fade-up">
+
+      <!-- Problem 1 -->
+      <div class="card-border rounded-2xl p-8" style="background:rgba(10,25,47,0.8);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(100,255,218,0.08); border:1px solid rgba(100,255,218,0.2);">
+          <!-- Icon: broken pixel -->
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+            <path d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-smoke mb-3">Píxeles y Tracking Rotos</h3>
+        <p class="text-smoke/55 text-sm leading-relaxed">
+          Sus campañas de Meta o Google Ads se optimizan con datos falsos. Los píxeles pierden hasta el 40% de las conversiones reales. Está pagando para atraer al cliente equivocado, una y otra vez.
+        </p>
+        <div class="mt-5 pt-5 border-t border-smoke/10">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color:#64FFDA;">Consecuencia directa</p>
+          <p class="text-sm text-smoke/60 mt-1">ROAS inflado, presupuesto quemado sin retorno real.</p>
+        </div>
+      </div>
+
+      <!-- Problem 2 -->
+      <div class="card-border rounded-2xl p-8" style="background:rgba(10,25,47,0.8);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(100,255,218,0.08); border:1px solid rgba(100,255,218,0.2);">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+            <path d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-smoke mb-3">Webs Lentas que Matan la Conversión</h3>
+        <p class="text-smoke/55 text-sm leading-relaxed">
+          Cada segundo adicional de carga le cuesta un 7% de conversión. Una tienda con LCP de 5 segundos está dejando ir a la mayoría de sus visitantes antes de que vean un solo producto.
+        </p>
+        <div class="mt-5 pt-5 border-t border-smoke/10">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color:#64FFDA;">Consecuencia directa</p>
+          <p class="text-sm text-smoke/60 mt-1">Rebote masivo, peor posicionamiento SEO, ventas perdidas.</p>
+        </div>
+      </div>
+
+      <!-- Problem 3 -->
+      <div class="card-border rounded-2xl p-8" style="background:rgba(10,25,47,0.8);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(100,255,218,0.08); border:1px solid rgba(100,255,218,0.2);">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+            <path d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-smoke mb-3">Decisiones por Intuición, no por Datos</h3>
+        <p class="text-smoke/55 text-sm leading-relaxed">
+          Sin un dashboard de rentabilidad real (no de vanidad), tomar decisiones de inversión es apostar. ¿Sabe cuál es su margen por canal? ¿Su LTV real? ¿Qué SKU le hace perder dinero?
+        </p>
+        <div class="mt-5 pt-5 border-t border-smoke/10">
+          <p class="text-xs font-semibold uppercase tracking-wider" style="color:#64FFDA;">Consecuencia directa</p>
+          <p class="text-sm text-smoke/60 mt-1">Escalado de lo que no funciona, recursos mal distribuidos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Punch line -->
+    <p class="text-center mt-12 text-smoke/40 text-sm fade-up">
+      ¿Reconoce alguno de estos problemas en su negocio?
+      <a href="#contacto" class="ml-2 underline underline-offset-4" style="color:#64FFDA;">Hablemos →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICIOS
+============================================================ -->
+<section id="servicios" class="py-24 px-6 bg-navy">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-16 fade-up">
+      <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color:#64FFDA;">Servicios de Alto Ticket</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-smoke mt-3 max-w-2xl">
+        Soluciones de ingeniería técnica,<br/>no de marketing genérico.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 fade-up">
+
+      <!-- Service 1 -->
+      <div class="card-border rounded-2xl p-8 flex flex-col" style="background:rgba(17,34,64,0.5);">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(100,255,218,0.1); border:1px solid rgba(100,255,218,0.25);">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+              <path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803 7.5 7.5 0 0016.803 15.803z"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-smoke/40">01</span>
+        </div>
+        <h3 class="text-xl font-bold text-smoke mb-4">eCommerce Audit</h3>
+        <p class="text-smoke/60 text-sm leading-relaxed flex-1">
+          Análisis forense de su infraestructura técnica y sistema de tracking. Identifico exactamente dónde y por qué está perdiendo dinero: desde errores de código hasta fallos en el embudo de conversión.
+        </p>
+        <ul class="mt-6 space-y-2.5">
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Auditoría Core Web Vitals y performance
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Diagnóstico completo de píxeles y tags
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Análisis de embudo y puntos de fuga
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Informe ejecutivo con impacto económico
+          </li>
+        </ul>
+        <a href="#contacto" class="mt-8 btn-primary text-sm font-semibold px-5 py-3 rounded-lg tracking-wide text-center">
+          Solicitar Auditoría →
+        </a>
+      </div>
+
+      <!-- Service 2 — Featured -->
+      <div class="rounded-2xl p-8 flex flex-col relative overflow-hidden" style="background: linear-gradient(135deg, rgba(100,255,218,0.08) 0%, rgba(17,34,64,0.9) 60%); border: 1.5px solid rgba(100,255,218,0.4); box-shadow: 0 0 40px rgba(100,255,218,0.1);">
+        <span class="absolute top-4 right-4 text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full" style="background:rgba(100,255,218,0.15); color:#64FFDA;">Más solicitado</span>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(100,255,218,0.15); border:1px solid rgba(100,255,218,0.4);">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+              <path d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-smoke/40">02</span>
+        </div>
+        <h3 class="text-xl font-bold text-smoke mb-4">Data Intelligence Setup</h3>
+        <p class="text-smoke/60 text-sm leading-relaxed flex-1">
+          Construyo la infraestructura de datos que su negocio necesita para tomar decisiones rentables. GA4 avanzado, server-side tracking y dashboards de negocio que muestran la rentabilidad real.
+        </p>
+        <ul class="mt-6 space-y-2.5">
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> GA4 con eventos de negocio personalizados
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Server-Side Tracking (primera parte)
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Dashboard Looker Studio / Power BI
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Modelos de rentabilidad y LTV
+          </li>
+        </ul>
+        <a href="#contacto" class="mt-8 btn-solid text-sm font-bold px-5 py-3 rounded-lg tracking-wide text-center">
+          Empezar Ahora →
+        </a>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="card-border rounded-2xl p-8 flex flex-col" style="background:rgba(17,34,64,0.5);">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(100,255,218,0.1); border:1px solid rgba(100,255,218,0.25);">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+              <path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-smoke/40">03</span>
+        </div>
+        <h3 class="text-xl font-bold text-smoke mb-4">Growth Engineering</h3>
+        <p class="text-smoke/60 text-sm leading-relaxed flex-1">
+          Optimización científica de la tasa de conversión y escalado técnico de campañas. Combinación de CRO basado en datos con una arquitectura de pauta diseñada para escalar sin que el ROAS colapse.
+        </p>
+        <ul class="mt-6 space-y-2.5">
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Tests A/B y multivariantes con datos
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Optimización técnica de landing pages
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Arquitectura de pauta escalable
+          </li>
+          <li class="flex items-start gap-2 text-sm text-smoke/70">
+            <span style="color:#64FFDA;" class="mt-0.5 shrink-0">✓</span> Reporting ejecutivo de rentabilidad
+          </li>
+        </ul>
+        <a href="#contacto" class="mt-8 btn-primary text-sm font-semibold px-5 py-3 rounded-lg tracking-wide text-center">
+          Saber Más →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AUTORIDAD
+============================================================ -->
+<section id="autoridad" class="py-24 px-6" style="background: #071424;">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Text -->
+      <div class="fade-up">
+        <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color:#64FFDA;">Por Qué Importa</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-smoke mt-3 mb-6">
+          Por qué un Consultor con<br/>
+          <span style="color:#64FFDA;">Máster y Grado en CS</span><br/>
+          hace la diferencia.
+        </h2>
+        <p class="text-smoke/60 mb-5 leading-relaxed">
+          La mayoría de las agencias de marketing son expertas en crear campañas bonitas. El problema es que sin una base técnica y analítica sólida, esas campañas son como edificios sobre arena.
+        </p>
+        <p class="text-smoke/60 mb-5 leading-relaxed">
+          Mi formación como <strong class="text-smoke/85 font-semibold">Ingeniero en Computer Science</strong> me permite entender la infraestructura técnica de su eCommerce a nivel de código. Mi <strong class="text-smoke/85 font-semibold">Máster en Business Analytics</strong> me da las herramientas para transformar esos datos en modelos de negocio accionables.
+        </p>
+        <p class="text-smoke/60 leading-relaxed">
+          No es un servicio de marketing. Es ingeniería de beneficios aplicada a su eCommerce.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:rgba(100,255,218,0.07); border:1px solid rgba(100,255,218,0.2); color:#64FFDA;">Computer Science</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:rgba(100,255,218,0.07); border:1px solid rgba(100,255,218,0.2); color:#64FFDA;">MSc Business Analytics</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:rgba(100,255,218,0.07); border:1px solid rgba(100,255,218,0.2); color:#64FFDA;">GA4 / GTM Avanzado</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:rgba(100,255,218,0.07); border:1px solid rgba(100,255,218,0.2); color:#64FFDA;">Server-Side Tracking</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:rgba(100,255,218,0.07); border:1px solid rgba(100,255,218,0.2); color:#64FFDA;">CRO Engineering</span>
+          <span class="text-xs font-medium px-3 py-1.5 rounded-full" style="background:rgba(100,255,218,0.07); border:1px solid rgba(100,255,218,0.2); color:#64FFDA;">Data Modelling</span>
+        </div>
+      </div>
+
+      <!-- Right: Comparison cards -->
+      <div class="fade-up space-y-4">
+        <!-- Agency typical -->
+        <div class="rounded-2xl p-6" style="background:rgba(255,100,100,0.05); border:1px solid rgba(255,100,100,0.15);">
+          <p class="text-sm font-semibold text-smoke/40 uppercase tracking-widest mb-4">Agencia de Marketing Tradicional</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-smoke/55">
+              <span style="color:#ff6b6b;" class="mt-0.5 shrink-0 text-base">✗</span> Configuran píxeles con manuales de copiar-pegar
+            </li>
+            <li class="flex items-start gap-3 text-sm text-smoke/55">
+              <span style="color:#ff6b6b;" class="mt-0.5 shrink-0 text-base">✗</span> Reportan métricas de vanidad (impresiones, CTR)
+            </li>
+            <li class="flex items-start gap-3 text-sm text-smoke/55">
+              <span style="color:#ff6b6b;" class="mt-0.5 shrink-0 text-base">✗</span> No saben leer el código de su tienda
+            </li>
+            <li class="flex items-start gap-3 text-sm text-smoke/55">
+              <span style="color:#ff6b6b;" class="mt-0.5 shrink-0 text-base">✗</span> Sus "datos" son capturas de pantalla de Meta Ads
+            </li>
+          </ul>
+        </div>
+
+        <!-- HAS approach -->
+        <div class="rounded-2xl p-6" style="background:rgba(100,255,218,0.05); border:1px solid rgba(100,255,218,0.2);">
+          <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#64FFDA;">HAS Tech Consultancy</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-smoke/80">
+              <span style="color:#64FFDA;" class="mt-0.5 shrink-0 text-base">✓</span> Tracking implementado a nivel de código y servidor
+            </li>
+            <li class="flex items-start gap-3 text-sm text-smoke/80">
+              <span style="color:#64FFDA;" class="mt-0.5 shrink-0 text-base">✓</span> Métricas de negocio: margen, LTV, ROAS real
+            </li>
+            <li class="flex items-start gap-3 text-sm text-smoke/80">
+              <span style="color:#64FFDA;" class="mt-0.5 shrink-0 text-base">✓</span> Diagnóstico técnico directo sobre el código fuente
+            </li>
+            <li class="flex items-start gap-3 text-sm text-smoke/80">
+              <span style="color:#64FFDA;" class="mt-0.5 shrink-0 text-base">✓</span> Modelos analíticos validados con Business Analytics
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     METODOLOGÍA HAS
+============================================================ -->
+<section id="metodologia" class="py-24 px-6 bg-navy">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color:#64FFDA;">Proceso</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-smoke mt-3">Metodología HAS</h2>
+      <p class="text-smoke/55 max-w-lg mx-auto mt-3">
+        Un proceso de ingeniería estructurado en cuatro fases, diseñado para garantizar resultados medibles y escalables.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 fade-up">
+
+      <!-- Step 1 -->
+      <div class="relative card-border rounded-2xl p-7" style="background:rgba(17,34,64,0.5);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(100,255,218,0.1); border:1px solid rgba(100,255,218,0.3);">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+            <path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803 7.5 7.5 0 0016.803 15.803z"/>
+          </svg>
+        </div>
+        <span class="text-5xl font-black opacity-5 absolute top-4 right-5 select-none text-cyan">01</span>
+        <h3 class="text-base font-bold text-smoke mb-2">Auditoría Técnica</h3>
+        <p class="text-sm text-smoke/55 leading-relaxed">
+          Análisis exhaustivo del stack técnico, tracking actual y estructura de datos de su eCommerce.
+        </p>
+        <div class="mt-4 h-0.5 rounded-full" style="background: linear-gradient(to right, #64FFDA44, transparent);"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="relative card-border rounded-2xl p-7" style="background:rgba(17,34,64,0.5);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(100,255,218,0.1); border:1px solid rgba(100,255,218,0.3);">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+            <path d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/>
+          </svg>
+        </div>
+        <span class="text-5xl font-black opacity-5 absolute top-4 right-5 select-none text-cyan">02</span>
+        <h3 class="text-base font-bold text-smoke mb-2">Implementación de Datos</h3>
+        <p class="text-sm text-smoke/55 leading-relaxed">
+          Configuración de la infraestructura de tracking: GA4, server-side, GTM y fuentes de datos unificadas.
+        </p>
+        <div class="mt-4 h-0.5 rounded-full" style="background: linear-gradient(to right, #64FFDA44, transparent);"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="relative card-border rounded-2xl p-7" style="background:rgba(17,34,64,0.5);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(100,255,218,0.1); border:1px solid rgba(100,255,218,0.3);">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+            <path d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/>
+          </svg>
+        </div>
+        <span class="text-5xl font-black opacity-5 absolute top-4 right-5 select-none text-cyan">03</span>
+        <h3 class="text-base font-bold text-smoke mb-2">Análisis de Negocio</h3>
+        <p class="text-sm text-smoke/55 leading-relaxed">
+          Modelado de datos de negocio: márgenes reales, LTV, CAC y dashboards de rentabilidad ejecutivos.
+        </p>
+        <div class="mt-4 h-0.5 rounded-full" style="background: linear-gradient(to right, #64FFDA44, transparent);"></div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="relative card-border rounded-2xl p-7" style="background:rgba(17,34,64,0.5);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(100,255,218,0.15); border:1px solid rgba(100,255,218,0.45);">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+            <path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+          </svg>
+        </div>
+        <span class="text-5xl font-black opacity-5 absolute top-4 right-5 select-none text-cyan">04</span>
+        <h3 class="text-base font-bold text-smoke mb-2">Escalado de Beneficios</h3>
+        <p class="text-sm text-smoke/55 leading-relaxed">
+          Con los datos limpios, escalamos lo que funciona: CRO, optimización de pauta y crecimiento técnico sostenible.
+        </p>
+        <div class="mt-4 h-0.5 rounded-full" style="background: linear-gradient(to right, #64FFDA44, transparent);"></div>
+      </div>
+    </div>
+
+    <!-- Arrow indicators for desktop -->
+    <div class="hidden md:flex justify-between items-center mt-4 px-16 fade-up" style="opacity:0.3;">
+      <div class="flex-1 h-px" style="background:linear-gradient(to right,transparent,#64FFDA)"></div>
+      <svg width="16" height="16" fill="#64FFDA" viewBox="0 0 24 24" class="mx-1 shrink-0"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      <div class="flex-1 h-px" style="background:linear-gradient(to right,#64FFDA,transparent,#64FFDA)"></div>
+      <svg width="16" height="16" fill="#64FFDA" viewBox="0 0 24 24" class="mx-1 shrink-0"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      <div class="flex-1 h-px" style="background:linear-gradient(to right,#64FFDA,transparent,#64FFDA)"></div>
+      <svg width="16" height="16" fill="#64FFDA" viewBox="0 0 24 24" class="mx-1 shrink-0"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      <div class="flex-1 h-px" style="background:linear-gradient(to right,transparent,#64FFDA)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA FINAL
+============================================================ -->
+<section class="py-24 px-6" style="background: linear-gradient(135deg, #071424 0%, #0A192F 50%, #071424 100%);">
+  <div class="max-w-3xl mx-auto text-center fade-up">
+    <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color:#64FFDA;">¿Listo para empezar?</span>
+    <h2 class="text-3xl sm:text-4xl font-bold text-smoke mt-3 mb-5">
+      Descubra cuánto dinero está<br/>
+      <span style="color:#64FFDA;">perdiendo cada mes.</span>
+    </h2>
+    <p class="text-smoke/60 mb-8 max-w-lg mx-auto leading-relaxed">
+      La primera sesión de diagnóstico es gratuita. En 30 minutos le mostraré los puntos de fuga más críticos de su eCommerce y el impacto económico real.
+    </p>
+    <a href="#contacto" class="btn-solid inline-block text-sm font-bold px-10 py-4 rounded-xl tracking-wide glow-cyan">
+      Solicitar Auditoría de Fugas de Dinero →
+    </a>
+    <p class="mt-4 text-xs text-smoke/30">Sin compromiso · Solo si ve valor, avanzamos juntos</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACTO
+============================================================ -->
+<section id="contacto" class="py-24 px-6" style="background:#071424;">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+
+      <!-- Left -->
+      <div class="fade-up">
+        <span class="text-xs font-semibold tracking-[0.3em] uppercase" style="color:#64FFDA;">Contacto</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-smoke mt-3 mb-5">
+          Hablemos de su<br/>eCommerce.
+        </h2>
+        <p class="text-smoke/60 leading-relaxed mb-8">
+          Cuénteme el reto principal de su negocio. Le responderé en menos de 24 horas con un diagnóstico inicial y los pasos concretos que seguiríamos.
+        </p>
+
+        <!-- Contact details -->
+        <div class="space-y-4">
+          <a href="mailto:hola@hastechconsultancy.com" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors" style="background:rgba(100,255,218,0.08); border:1px solid rgba(100,255,218,0.2);">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#64FFDA" stroke-width="1.8">
+                <path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+              </svg>
+            </div>
+            <span class="text-sm text-smoke/70 group-hover:text-cyan transition-colors">hola@hastechconsultancy.com</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(100,255,218,0.08); border:1px solid rgba(100,255,218,0.2);">
+              <svg width="18" height="18" fill="#64FFDA" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+            <span class="text-sm text-smoke/70 group-hover:text-cyan transition-colors">LinkedIn — HAS Tech Consultancy</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="card-border rounded-2xl p-8 fade-up" style="background:rgba(17,34,64,0.5);">
+        <form class="space-y-5" onsubmit="handleSubmit(event)">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-smoke/50 mb-2">Nombre</label>
+            <input type="text" placeholder="Su nombre" required
+              class="w-full bg-navy/80 text-smoke placeholder-smoke/30 rounded-lg px-4 py-3 text-sm outline-none transition-all"
+              style="border:1px solid rgba(100,255,218,0.15);"
+              onfocus="this.style.borderColor='rgba(100,255,218,0.5)'; this.style.boxShadow='0 0 0 3px rgba(100,255,218,0.06)';"
+              onblur="this.style.borderColor='rgba(100,255,218,0.15)'; this.style.boxShadow='none';"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-smoke/50 mb-2">Email</label>
+            <input type="email" placeholder="su@empresa.com" required
+              class="w-full bg-navy/80 text-smoke placeholder-smoke/30 rounded-lg px-4 py-3 text-sm outline-none transition-all"
+              style="border:1px solid rgba(100,255,218,0.15);"
+              onfocus="this.style.borderColor='rgba(100,255,218,0.5)'; this.style.boxShadow='0 0 0 3px rgba(100,255,218,0.06)';"
+              onblur="this.style.borderColor='rgba(100,255,218,0.15)'; this.style.boxShadow='none';"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-smoke/50 mb-2">Facturación anual aproximada</label>
+            <select required
+              class="w-full bg-navy/80 text-smoke/80 rounded-lg px-4 py-3 text-sm outline-none transition-all appearance-none cursor-pointer"
+              style="border:1px solid rgba(100,255,218,0.15);"
+              onfocus="this.style.borderColor='rgba(100,255,218,0.5)';"
+              onblur="this.style.borderColor='rgba(100,255,218,0.15)';"
+            >
+              <option value="" disabled selected>Seleccione rango</option>
+              <option>€100k – €500k</option>
+              <option>€500k – €2M</option>
+              <option>€2M – €10M</option>
+              <option>+€10M</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-smoke/50 mb-2">Cuénteme su mayor reto</label>
+            <textarea rows="4" placeholder="¿Cuál es el problema principal que quiere resolver?" required
+              class="w-full bg-navy/80 text-smoke placeholder-smoke/30 rounded-lg px-4 py-3 text-sm outline-none transition-all resize-none"
+              style="border:1px solid rgba(100,255,218,0.15);"
+              onfocus="this.style.borderColor='rgba(100,255,218,0.5)'; this.style.boxShadow='0 0 0 3px rgba(100,255,218,0.06)';"
+              onblur="this.style.borderColor='rgba(100,255,218,0.15)'; this.style.boxShadow='none';"
+            ></textarea>
+          </div>
+          <button type="submit" id="submit-btn" class="w-full btn-solid text-sm font-bold px-6 py-3.5 rounded-lg tracking-wide">
+            Solicitar Diagnóstico Gratuito →
+          </button>
+          <p id="form-success" class="hidden text-center text-sm font-medium" style="color:#64FFDA;">
+            ✓ Mensaje enviado. Le responderé en menos de 24h.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="py-10 px-6" style="background:#050F1C; border-top:1px solid rgba(100,255,218,0.07);">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+    <!-- Logo / Brand -->
+    <div class="flex items-center gap-3">
+      <svg width="32" height="32" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="21,2 38,11.5 38,30.5 21,40 4,30.5 4,11.5" stroke="#64FFDA" stroke-width="1.8" fill="none"/>
+        <line x1="14" y1="30" x2="14" y2="18" stroke="#64FFDA" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="14" cy="17" r="2" fill="#64FFDA"/>
+        <line x1="20" y1="30" x2="20" y2="13" stroke="#64FFDA" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="20" cy="12" r="2" fill="#64FFDA"/>
+        <line x1="26" y1="30" x2="26" y2="20" stroke="#64FFDA" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="26" cy="19" r="2" fill="#64FFDA"/>
+      </svg>
+      <div>
+        <p class="text-sm font-bold text-smoke">HAS Tech Consultancy</p>
+        <p class="text-xs text-smoke/35">Data-Driven eCommerce Engineering</p>
+      </div>
+    </div>
+
+    <!-- Nav links -->
+    <nav class="flex flex-wrap justify-center gap-6">
+      <a href="#servicios" class="text-xs text-smoke/40 hover:text-cyan transition-colors">Servicios</a>
+      <a href="#metodologia" class="text-xs text-smoke/40 hover:text-cyan transition-colors">Metodología</a>
+      <a href="#autoridad" class="text-xs text-smoke/40 hover:text-cyan transition-colors">Sobre HAS</a>
+      <a href="#contacto" class="text-xs text-smoke/40 hover:text-cyan transition-colors">Contacto</a>
+      <a href="#" class="text-xs text-smoke/40 hover:text-cyan transition-colors">Política de Privacidad</a>
+      <a href="#" class="text-xs text-smoke/40 hover:text-cyan transition-colors">Aviso Legal</a>
+    </nav>
+
+    <!-- Copyright -->
+    <p class="text-xs text-smoke/25">© 2025 HAS Tech Consultancy. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JS: Mobile menu + Scroll animations + Form
+============================================================ -->
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  // Scroll-based fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      header.style.borderBottomColor = 'rgba(100,255,218,0.12)';
+    } else {
+      header.style.borderBottomColor = 'rgba(100,255,218,0.07)';
+    }
+  });
+
+  // Form submit (demo)
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const success = document.getElementById('form-success');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.style.display = 'none';
+      success.classList.remove('hidden');
+    }, 1200);
+  }
+</script>
+
+</body>
+</html>
